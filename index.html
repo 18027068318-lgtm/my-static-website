@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D 粒子系统</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tensorflow/3.9.0/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection"></script>
+</head>
+<body>
+    <div id="container"></div>
+    
+    <!-- UI 控制面板 -->
+    <div id="ui-panel">
+        <div class="panel-header">
+            <h3>粒子系统控制</h3>
+            <button id="fullscreen-btn" class="icon-btn">⛶</button>
+        </div>
+        
+        <div class="control-group">
+            <label>3D 形状</label>
+            <div id="shape-buttons" class="button-group">
+                <button class="shape-btn active" data-shape="nebula">星云球</button>
+                <button class="shape-btn" data-shape="heart">机械心</button>
+                <button class="shape-btn" data-shape="saturn">土星环</button>
+                <button class="shape-btn" data-shape="lotus">能量莲</button>
+                <button class="shape-btn" data-shape="blackhole">黑洞银河</button>
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <label>粒子颜色</label>
+            <input type="color" id="color-picker" value="#ff6b6b">
+        </div>
+        
+        <div class="control-group">
+            <label>缩放控制</label>
+            <input type="range" id="scale-slider" min="0.1" max="3" value="1" step="0.1">
+        </div>
+        
+        <div class="control-group">
+            <label>扩散程度</label>
+            <input type="range" id="spread-slider" min="0.1" max="2" value="1" step="0.1">
+        </div>
+    </div>
+    
+    <!-- 手机端摄像头预览 -->
+    <video id="video" autoplay playsinline style="display: none;"></video>
+    
+    <script src="script.js"></script>
+</body>
+</html>
